@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {verifySettings} from './verify-settings.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -18,6 +19,8 @@ function check(dir){
 try{
   const dir=path.join(work,'新工程');await main(['sample',dir]);
   await openEditor(dir);check(dir);
+  const opened=await studio.openInStudio(dir,{fallback:0});
+  await verifySettings(app,opened.url);
   const id=fs.readFileSync(path.join(dir,'.xmfilm/id'),'utf8');
   await openEditor(dir);check(dir);assert.equal(fs.readFileSync(path.join(dir,'.xmfilm/id'),'utf8'),id);
   await main(['render',dir,path.join(work,'sample.mp4')]);check(dir);
