@@ -1,0 +1,10 @@
+/out*/
+/.build/
+__pycache__/
+*.pyc
+/runtime/node_modules/
+/runtime/node.exe
+*.msi
+*.wixobj
+*.wixpdb
+

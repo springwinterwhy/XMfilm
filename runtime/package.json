@@ -1,0 +1,8 @@
+{
+  "name": "xmfilm-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "openfilm": "0.5.3"
+  }
+}

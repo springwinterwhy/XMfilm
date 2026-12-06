@@ -1,0 +1,5 @@
+XMfilm 0.1.0 · XMfilm
+OpenFilm 0.5.3 · MIT · https://github.com/openfilm/openfilm 。本版本修改了剪辑器入口、嵌套时间线渲染和同工程时间线素材列表，增加 XMfilm 操作面板和本地声音导入。
+OpenCut Classic · MIT · https://github.com/OpenCut-app/opencut-classic/tree/cf5e79e919144200294fb9fed22a222592a0aeea 。曲线取自 apps/web/src/timeline/components/graph-editor/easing-presets.ts。模糊强度参考 apps/web/src/effects/definitions/blur.ts，采用本地渲染实现。
+Node.js、Playwright、Chromium 等组件保留各自随附的许可。
+Gyan.dev FFmpeg 9.0.2 Essentials，完整发布压缩包 SHA-256 为 60f467265b1e312373dbcd92200c2618a74850f98d3d078e94296bb3fa2047ba。构建信息、许可与源代码地址见 media-tools/README.txt 和 LICENSE。

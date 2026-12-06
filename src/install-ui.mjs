@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const dir=path.join(root,'runtime/node_modules/openfilm/studio/ui/dist');
+const index=path.join(dir,'index.html');
+let html=fs.readFileSync(index,'utf8').replace('<title>OpenFilm Studio</title>','<title>XMfilm</title>');
+if(!html.includes('src="/assets/xmfilm.js"'))html=html.replace('</body>','<script type="module" src="/assets/xmfilm.js"></script>\n</body>');
+html=html.replace(/<link rel="icon"[^>]*>/,'<link rel="icon" type="image/x-icon" href="/assets/xmfilm-portrait.ico">');
+fs.writeFileSync(index,html);
+fs.copyFileSync(path.join(root,'src/xmfilm.js'),path.join(dir,'assets/xmfilm.js'));
+fs.copyFileSync(path.join(root,'src/xmfilm.ico'),path.join(dir,'assets/xmfilm-portrait.ico'));
+fs.copyFileSync(path.join(root,'src/xmfilm-logo.png'),path.join(dir,'assets/xmfilm-logo.png'));
