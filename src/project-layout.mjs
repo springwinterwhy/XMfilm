@@ -54,17 +54,7 @@ function walk(dir){
   }
 }
 for(const folder of ['src','plugins','studio','bin'])walk(path.join(base,folder));
-// Invalidate the previous canvas module in existing browser profiles as well.
-const dist=path.join(base,'studio/ui/dist'),index=path.join(dist,'index.html');
-const canvas='/assets/workbench-canvas-D2rOjPiu.js',current=canvas+'?xmfilm=project-layout-1';
-let html=fs.readFileSync(index,'utf8').replace(/(<script type="importmap">)([\s\S]*?)(<\/script>)/,(_,open,json,close)=>{
-  const map=JSON.parse(json);
-  for(const key of Object.keys(map.imports))if(map.imports[key]===canvas)map.imports[key]=current;
-  map.imports[canvas]=current;
-  return open+JSON.stringify(map)+close;
-});
-html=html.replace('href="'+canvas+'"','href="'+current+'"')
+const index=path.join(base,'studio/ui/dist/index.html');
+const html=fs.readFileSync(index,'utf8')
   .replace(/src="\/assets\/xmfilm\.js(?:\?[^"]*)?"/g,'src="/assets/xmfilm.js?xmfilm=project-layout-1"');
 fs.writeFileSync(index,html);
-
-

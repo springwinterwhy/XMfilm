@@ -20,16 +20,19 @@ try{
   const dir=path.join(work,'新工程');await main(['sample',dir]);
   await openEditor(dir);check(dir);
   const opened=await studio.openInStudio(dir,{fallback:0});
-  await verifySettings(app,opened.url);
+  await verifySettings(app,opened.url,opened.project.id);
   const id=fs.readFileSync(path.join(dir,'.xmfilm/id'),'utf8');
   await openEditor(dir);check(dir);assert.equal(fs.readFileSync(path.join(dir,'.xmfilm/id'),'utf8'),id);
   await main(['render',dir,path.join(work,'sample.mp4')]);check(dir);
   const legacy=path.join(work,'旧工程');await main(['sample',legacy]);
   fs.mkdirSync(path.join(legacy,'.openfilm/history'),{recursive:true});
   fs.writeFileSync(path.join(legacy,'.openfilm/history/example'),'saved-history');
+  const board = '{"name":"已有画板","nodes":[],"edges":[]}\n';
+  fs.writeFileSync(path.join(legacy,'.openfilm/canvas.json'),board);
   fs.writeFileSync(path.join(legacy,'.openfilm/id'),'previous-project-id');
   await main(['check',legacy]);await openEditor(legacy);check(legacy);
   assert.equal(fs.readFileSync(path.join(legacy,'.xmfilm/history/example'),'utf8'),'saved-history');
+  assert.equal(fs.readFileSync(path.join(legacy,'.xmfilm/canvas.json'),'utf8'),board);
   assert.equal(fs.readFileSync(path.join(legacy,'.xmfilm/id'),'utf8').trim(),'previous-project-id');
   console.log('Passed project creation, reopen, render and legacy history migration.');
 } finally {

@@ -16,7 +16,7 @@ def el(parent,tag,**attrs):
 def package(app,wix,out):
     if not (app/"XMfilm.exe").is_file():raise ValueError("Missing XMfilm application")
     root=ET.Element("Wix",xmlns="http://schemas.microsoft.com/wix/2006/wi")
-    prod=el(root,"Product",Id="*",Name="XMfilm",Language="2052",Codepage="936",Version="0.1.2",Manufacturer="springwinterwhy",UpgradeCode=UPGRADE)
+    prod=el(root,"Product",Id="*",Name="XMfilm",Language="2052",Codepage="936",Version="0.1.3",Manufacturer="springwinterwhy",UpgradeCode=UPGRADE)
     el(prod,"Package",InstallerVersion="500",Compressed="yes",InstallScope="perUser",InstallPrivileges="limited",Platform="x64",SummaryCodepage="936")
     el(prod,"MajorUpgrade",DowngradeErrorMessage="已安装更高版本的 XMfilm。")
     el(prod,"MediaTemplate",EmbedCab="yes",CompressionLevel="medium")

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import './omit-canvas.mjs';
 
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(app, 'runtime/node_modules/openfilm/studio/ui/dist');
@@ -52,6 +53,14 @@ patch('top-bar-nQNVvuiB.js', text => {
   return text;
 });
 patch('base-Dh-gEMKa.js', text => {
+  // Older tabs can briefly receive the previous server's list or cached
+  // workbenches during an upgrade. Drop Canvas before any editor mounts.
+  if (!text.includes('/* xmfilm-cut-only */')) {
+    text = replaceOnce(text, 'if(ue(e))return e}catch{}return $e}',
+      'if(ue(e))return e.filter(p=>p.id!=="canvas")}catch{}return $e}');
+    text = replaceOnce(text, 'function O(e,o,a){Pe=e;', 'function O(e,o,a){/* xmfilm-cut-only */e=e.filter(p=>p.id!=="canvas");Pe=e;');
+    text = replaceOnce(text, 'new Set(a.split(",")),i=o.filter', 'new Set(a.split(",").filter(id=>id!=="canvas")),i=o.filter');
+  }
   // Change local product labels in each locale. Service identities, protocol
   // keys, shortcuts stored in user preferences, and document content stay intact.
   return text.replace(/(\b(?:languageHint|ours):")([^"]*)"/g,
@@ -70,13 +79,13 @@ patch('SettingsModal-wEi63kKI.js', text => {
     throw Error('Cannot identify the local services list');
   }
   if (text.includes('/* xmfilm-about */')) {
-    return text.replace(/(\/\* xmfilm-about \*\/[^\n]*?title:")XMfilm \d+\.\d+\.\d+(")/, '$1XMfilm 0.1.2$2');
+    return text.replace(/(\/\* xmfilm-about \*\/[^\n]*?title:")XMfilm \d+\.\d+\.\d+(")/, '$1XMfilm 0.1.3$2');
   }
   // The desktop's upstream account and updater do not describe this distribution.
   text = replaceOnce(text, 'e.jsx(oC,{}),e.jsxs(Et,{title:s("settings.appearance.group")',
     'e.jsxs(Et,{title:s("settings.appearance.group")');
   text = replaceOnce(text, 'qe?.update?.onState?e.jsx(BN,{}):e.jsx(zN,{})',
-    '/* xmfilm-about */e.jsx(Et,{title:s("settings.about.group"),children:e.jsx(dt,{title:"XMfilm 0.1.2"})})');
+    '/* xmfilm-about */e.jsx(Et,{title:s("settings.about.group"),children:e.jsx(dt,{title:"XMfilm 0.1.3"})})');
   return replaceOnce(text,
     '[{label:"settings.links.github",href:"https://github.com/openfilm/openfilm"},{label:"settings.links.site",href:"https://openfilm.dev"}]',
     '[{label:"settings.links.github",href:"https://github.com/springwinterwhy/XMfilm"}]');
