@@ -7,7 +7,7 @@ XMfilm 是一款 Windows 本地视频剪辑器。它支持 OpenFilm 原生工程
 1. 在 [GitHub Releases](https://github.com/springwinterwhy/XMfilm/releases/latest) 下载 Windows x64 的 `.msi` 安装包，双击安装。支持 Windows 10 1809 或更新版本及 Windows 11。
 2. 从开始菜单打开 **XMfilm**，点击 **体验示例**，给示例工程选一个空目录。
 3. 首次打开剪辑器或导出时，应用从上游下载并校验渲染浏览器和 FFmpeg，两份压缩包合计约 239 MB。准备好后即可在本机离线剪辑。剪辑界面在默认浏览器中打开。
-4. 在时间线上选中画面片段，打开 **XMfilm 效果**，选择动效曲线或调整模糊强度。工程保存为 `film.html`。可以从剪辑器导出，也可以回到工作台点击 **导出 MP4**。
+4. 在时间线上选中画面片段，打开 **XMfilm 效果**，选择动效曲线或调整模糊强度。工程保存为 `film.html`，XMfilm 将工程编号、历史等资料保存在同目录的 `.xmfilm` 中。可以从剪辑器导出，也可以回到工作台点击 **导出 MP4**。
 
 ## 功能
 

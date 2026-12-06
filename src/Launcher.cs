@@ -78,7 +78,7 @@ class XMfilm : Form {
         using(var p=Process.Start(info)){var output=p.StandardOutput.ReadToEndAsync();var error=p.StandardError.ReadToEndAsync();await Task.WhenAll(output,error);await Task.Run(()=>p.WaitForExit());if(p.ExitCode!=0)throw new Exception(error.Result.Trim());return output.Result.Trim();}
     }
     async Task Choose(){
-        using(var d=new OpenFileDialog{Title="选择 OpenFilm 或 XMfilm 工程的 film.html",Filter="剪辑工程 (film.html)|film.html",FileName="film.html"}){
+        using(var d=new OpenFileDialog{Title="选择 XMfilm 工程文件（film.html）",Filter="剪辑工程 (film.html)|film.html",FileName="film.html"}){
             if(d.ShowDialog(this)!=DialogResult.OK)return;SetProject(Path.GetDirectoryName(d.FileName));await Open();
         }
     }

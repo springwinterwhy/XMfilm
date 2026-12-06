@@ -29,7 +29,7 @@ async function read(dir){
   return doc;
 }
 function backup(dir,doc){
-  const folder=path.join(dir,'.film','workflow-backups');fs.mkdirSync(folder,{recursive:true});
+  const folder=path.join(dir,'.xmfilm','workflow-backups');fs.mkdirSync(folder,{recursive:true});
   const file=path.join(folder,Date.now()+'-'+randomUUID()+'-film.html');fs.writeFileSync(file,doc.text,{flag:'wx'});return file;
 }
 function tool(name,args){
@@ -84,6 +84,15 @@ export async function main([action,input,...args]){
     say({project:dir});return;
   }
   if(!fs.existsSync(path.join(dir,'film.html')))fail('找不到 film.html');
+  const {settleEarlierDir,projectParts}=await load('src/project-folder.mjs');
+  settleEarlierDir(dir);
+  for(const folder of projectParts()){
+    const parts=path.join(dir,folder);
+    if(!fs.statSync(parts,{throwIfNoEntry:false})?.isDirectory())continue;
+    for(const entry of fs.readdirSync(parts,{withFileTypes:true})){
+      if(entry.isDirectory() && fs.existsSync(path.join(parts,entry.name,'film.html')))settleEarlierDir(path.join(parts,entry.name));
+    }
+  }
   if(['studio','render','seek-check'].includes(action))await ensureComponents(components);
   if(action==='import-audio')await ensureComponents(components,['media']);
   if(action==='studio'){

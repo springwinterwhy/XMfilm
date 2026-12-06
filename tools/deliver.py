@@ -35,7 +35,7 @@ def main():
             else:shutil.copy2(src,dst)
         def skip(folder,files):
             names={".git",".film",".workflow-local","node_modules","__pycache__"}
-            if Path(folder).name==".openfilm":names.update({"id","cache","history","media-runs"})
+            if Path(folder).name in {".openfilm",".xmfilm"}:names.update({"id","cache","history","media-runs"})
             return names.intersection(files)
         shutil.copytree(project,stage/"project",ignore=skip)
         if a.source:shutil.copytree(a.source,stage/"engine-source",ignore=skip)

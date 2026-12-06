@@ -91,5 +91,10 @@ const style=document.createElement('style');
 style.textContent='[data-desktop-offer]{display:none!important}div:has(>[data-desktop-offer])::before{content:"XMfilm";font:700 15px Segoe UI,sans-serif;letter-spacing:.02em;color:#79cebb;margin:0 6px}.xm-controls{padding:12px;display:grid;gap:8px;color:inherit;font:inherit}.xm-controls h3{font-size:14px;margin:6px 0}.xm-controls label{display:flex;align-items:center;justify-content:space-between;gap:8px}.xm-controls input,.xm-controls select,.xm-controls button{font:inherit;color:inherit;background:var(--panel,#30333a);border:1px solid #78838d70;border-radius:5px;padding:4px 6px}.xm-controls input[type=number]{width:6em}.xm-controls input[type=range]{width:55%}.xm-curves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.xm-curves svg{display:block;width:100%;height:26px}.xm-curves button[aria-pressed=true],.xm-controls .xm-action{border-color:#509e98;color:#85ddcf}.xm-controls [role=status]{min-height:1.3em}';
 document.head.append(style);
 const title=document.querySelector('title');
-function brand(){ const name=title.textContent;if(!name.includes('XMfilm'))title.textContent='XMfilm · '+name;}
+function brand(){
+  const current=title.textContent || '';
+  const name=current.replace(/\bOpenFilm(?: Studio)?\b/gi,'XMfilm');
+  const next=name.includes('XMfilm')?name:('XMfilm · '+name);
+  if(current!==next)title.textContent=next;
+}
 brand(); new MutationObserver(brand).observe(title,{childList:true,subtree:true,characterData:true});

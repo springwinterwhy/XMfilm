@@ -42,11 +42,12 @@ def main():
     npm=shutil.which("npm.cmd")
     if not npm:raise SystemExit("Install npm (Windows) to build XMfilm")
     subprocess.run([npm,"ci","--ignore-scripts","--no-audit","--no-fund"],cwd=runtime,check=True)
-    for script in ["adapt-engine.mjs","studio-adapt.mjs","install-ui.mjs","install-brand.mjs"]:
+    for script in ["adapt-engine.mjs","studio-adapt.mjs","install-ui.mjs","install-brand.mjs","project-layout.mjs"]:
         subprocess.run([str(node),str(app/"src"/script)],check=True)
     subprocess.run(["powershell.exe","-NoProfile","-ExecutionPolicy","RemoteSigned","-File",str(app/"src/build-launcher.ps1"),"-Output",str(app/"XMfilm.exe")],check=True)
     if a.wix:
         from msi import package
+        subprocess.run([str(node),str(ROOT/"tools/verify-layout.mjs"),str(app)],check=True)
         package(app,a.wix.resolve(),out/"XMfilm-0.1.0-windows-x64.msi")
     print(app)
 
