@@ -23,6 +23,10 @@ def package(app,wix,out):
     el(prod,"Property",Id="ARPURLINFOABOUT",Value="https://github.com/springwinterwhy/XMfilm")
     el(prod,"Icon",Id="XMfilmIcon",SourceFile=str(app/"src/xmfilm.ico"))
     el(prod,"Property",Id="ARPPRODUCTICON",Value="XMfilmIcon")
+    # With per-user registry key paths, Windows Installer needs the original
+    # file directory on repair and removal, including command-line installations.
+    saved=el(prod,"Property",Id="INSTALLDIR",Secure="yes")
+    el(saved,"RegistrySearch",Id="FindInstalledXmfilm",Root="HKCU",Key=r"Software\XMfilm\Installer",Name="InstallPath",Type="raw",Win64="yes")
     drive=el(prod,"Directory",Id="TARGETDIR",Name="SourceDir")
     local=el(drive,"Directory",Id="LocalAppDataFolder")
     programs=el(local,"Directory",Id="UserPrograms",Name="Programs")
@@ -51,6 +55,7 @@ def package(app,wix,out):
     el(c,"Shortcut",Id="XMfilmShortcut",Name="XMfilm",Target="[INSTALLDIR]XMfilm.exe",WorkingDirectory="INSTALLDIR",Icon="XMfilmIcon")
     el(c,"RemoveFolder",Id="RemoveXMMenu",On="uninstall")
     el(c,"RegistryValue",Root="HKCU",Key=r"Software\XMfilm",Name="InstallDir",Type="string",Value="[INSTALLDIR]",KeyPath="yes")
+    el(c,"RegistryValue",Root="HKCU",Key=r"Software\XMfilm\Installer",Name="InstallPath",Type="string",Value="[INSTALLDIR]")
     el(prod,"UIRef",Id="WixUI_Minimal")
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         tmp=Path(tmp)
