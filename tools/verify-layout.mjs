@@ -36,6 +36,14 @@ try{
   const run=await studio.running();
   if(run)await studio.post(run,'/api/quit',{whenIdle:true});
   for(let i=0;i<50 && await studio.running();i++)await new Promise(r=>setTimeout(r,100));
-  if(!(await studio.running()))fs.rmSync(work,{recursive:true,force:true,maxRetries:6,retryDelay:250});
+  if (!(await studio.running())) {
+    try {
+      await fs.promises.rm(work,{recursive:true,force:true,maxRetries:8,retryDelay:350});
+    } catch (error) {
+      // Windows can retain a browser handle briefly after Studio has exited.
+      if (!['EPERM','EBUSY'].includes(error.code)) throw error;
+      console.warn('A temporary test directory is still in use:', work);
+    }
+  }
 }
 
