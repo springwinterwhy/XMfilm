@@ -1,0 +1,5 @@
+Style cards and template metadata from nexu-io/openmotion, Apache License 2.0.
+Pinned source commit: 05a28737dc8e12da3909219b81eda812c99a112e
+This package adds engine routing and a local selection interface; it does not redistribute reference films, brand images, music, or unlicensed design-style guides.
+The upstream OpenMotion style-card authors credit Guanmo / guanmo-ai/design-style as research inspiration; that external corpus is not included.
+Modified: Chinese mid-century label corrected; adapter states appended.

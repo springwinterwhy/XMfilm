@@ -1,0 +1,168 @@
+{
+  "styles": [
+    {
+      "id": "bauhaus",
+      "name": "包豪斯",
+      "detail": "几何色块与硬边，适合结构讲解。",
+      "theme": {
+        "paper": "#F0E9DA",
+        "ink": "#161514",
+        "accent": "#1F4FA3",
+        "panel": "#F2B419",
+        "muted": "#73634b",
+        "radius": 0,
+        "font": "Arial, sans-serif",
+        "buttonInk": "#ffffff"
+      }
+    },
+    {
+      "id": "swiss",
+      "name": "瑞士网格",
+      "detail": "黑白排版配红色重点，适合报告。",
+      "theme": {
+        "paper": "#F5F4F0",
+        "ink": "#111111",
+        "accent": "#E30613",
+        "panel": "#F5F4F0",
+        "muted": "#73634b",
+        "radius": 0,
+        "font": "Arial, sans-serif",
+        "buttonInk": "#ffffff"
+      }
+    },
+    {
+      "id": "memphis",
+      "name": "孟菲斯",
+      "detail": "明黄、粉色和圆角，适合活泼的主题。",
+      "theme": {
+        "paper": "#FDF6EC",
+        "ink": "#111111",
+        "accent": "#FF7EB6",
+        "panel": "#FFD23F",
+        "muted": "#73634b",
+        "radius": 28,
+        "font": "Verdana, sans-serif",
+        "buttonInk": "#151515"
+      }
+    },
+    {
+      "id": "pop-art",
+      "name": "波普艺术",
+      "detail": "红蓝对比和醒目标题，适合短促的宣传。",
+      "theme": {
+        "paper": "#FFF4DC",
+        "ink": "#111111",
+        "accent": "#E62E2D",
+        "panel": "#FFD31A",
+        "muted": "#73634b",
+        "radius": 8,
+        "font": "Impact, sans-serif",
+        "buttonInk": "#151515"
+      }
+    },
+    {
+      "id": "risograph",
+      "name": "孔版印刷",
+      "detail": "纸色、玫红和青色，适合编辑式图解。",
+      "theme": {
+        "paper": "#F3ECDB",
+        "ink": "#000000",
+        "accent": "#00838A",
+        "panel": "#F3ECDB",
+        "muted": "#73634b",
+        "radius": 4,
+        "font": "Georgia, serif",
+        "buttonInk": "#151515"
+      }
+    },
+    {
+      "id": "neo-brutalism",
+      "name": "新粗野主义",
+      "detail": "黑字配亮色直角卡片，适合产品信息。",
+      "theme": {
+        "paper": "#FFF6E5",
+        "ink": "#000000",
+        "accent": "#FFD23F",
+        "panel": "#FF8FD6",
+        "muted": "#73634b",
+        "radius": 0,
+        "font": "Arial Black, sans-serif",
+        "buttonInk": "#151515"
+      }
+    },
+    {
+      "id": "art-deco",
+      "name": "装饰艺术",
+      "detail": "深底金线和衬线标题，适合品牌展示。",
+      "theme": {
+        "paper": "#0E0D0B",
+        "ink": "#F1E7D2",
+        "accent": "#C9A45A",
+        "panel": "#0E4A3C",
+        "muted": "#dccba2",
+        "radius": 6,
+        "font": "Georgia, serif",
+        "buttonInk": "#151515"
+      }
+    },
+    {
+      "id": "mid-century-modern",
+      "name": "世纪中期现代",
+      "detail": "暖纸色与橙绿对比，适合生活类主题。",
+      "theme": {
+        "paper": "#FBF3E3",
+        "ink": "#1E1B19",
+        "accent": "#F2542D",
+        "panel": "#FFC62E",
+        "muted": "#73634b",
+        "radius": 32,
+        "font": "Trebuchet MS, sans-serif",
+        "buttonInk": "#151515"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "id": "fade-in",
+      "name": "淡入",
+      "detail": "标题从透明逐渐显现。"
+    },
+    {
+      "id": "slide-up",
+      "name": "上移入场",
+      "detail": "标题从下方升至基线。"
+    },
+    {
+      "id": "slide-in",
+      "name": "横移入场",
+      "detail": "标题从左侧滑入。"
+    },
+    {
+      "id": "line-draw",
+      "name": "划线强调",
+      "detail": "强调线在标题下方展开。"
+    },
+    {
+      "id": "focus-ring",
+      "name": "边框聚焦",
+      "detail": "边框短暂圈住标题后淡出。"
+    }
+  ],
+  "animations": [
+    {
+      "id": "decision-tree",
+      "name": "流程展开",
+      "detail": "流程节点按层级连接。"
+    },
+    {
+      "id": "nyt-graph",
+      "name": "柱线图表",
+      "detail": "柱形递进，折线随后绘出。"
+    },
+    {
+      "id": "product-promo",
+      "name": "产品画布",
+      "detail": "从主标题展开到功能卡片。"
+    }
+  ]
+}

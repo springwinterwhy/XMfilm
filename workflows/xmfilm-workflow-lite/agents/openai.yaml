@@ -1,0 +1,5 @@
+interface:
+  display_name: "XMfilm 视频制作工作流"
+  short_description: "从稿件或素材出发，选择画面、在 XMfilm 剪辑并交付可编辑工程与成片"
+  default_prompt: "使用 $xmfilm-workflow-lite 按我的素材制作视频，交付 XMfilm 工程和成片。"
+
