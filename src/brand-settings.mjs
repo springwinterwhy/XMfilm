@@ -32,6 +32,23 @@ patch('top-bar-nQNVvuiB.js', text => {
     text = replaceOnce(text, match[0], '/* xmfilm-local-settings */');
     text = replaceOnce(text, 'openfilm:"OpenFilm",premiere:', 'openfilm:"XMfilm",premiere:');
   }
+  // The project switcher is a separate dialog from Settings. Omit the
+  // upstream account and news components before they mount or request data.
+  if (!text.includes('/* xmfilm-project-library */')) {
+    text = replaceOnce(text, 'children:[a&&e.jsx(m3,{}),e.jsx("div",{className:hs.group',
+      'children:[/* xmfilm-project-library */e.jsx("div",{className:hs.group');
+    text = replaceOnce(text,
+      ',e.jsxs("div",{className:hs.foot,children:[Re?null:e.jsx(h3,{}),e.jsx(x3,{}),e.jsx(f3,{})]})', '');
+    // Help and feedback from the product menu belong to this distribution.
+    const community = /,e\.jsxs\("button",\{ref:m,type:"button",role:"menuitem"[^]*?children:a\("appMenu\.community"\)\}\),e\.jsx\(_s,\{"aria-hidden":!0\}\)\]\}\)/;
+    const row = text.match(community);
+    if (!row || row[0].length > 1100) throw Error('Cannot locate the upstream community menu');
+    text = replaceOnce(text, row[0], '');
+    text = replaceOnce(text, 'oe("appMenu.feedback",hp.feedback,',
+      'oe("appMenu.feedback","https://github.com/springwinterwhy/XMfilm/issues",');
+    text = replaceOnce(text, 'oe("appMenu.star",hp.github,',
+      'oe("appMenu.star","https://github.com/springwinterwhy/XMfilm",');
+  }
   return text;
 });
 patch('base-Dh-gEMKa.js', text => {
@@ -52,12 +69,14 @@ patch('SettingsModal-wEi63kKI.js', text => {
   } else if (!text.includes('providers:s.state.providers.filter(u=>u.id!=="openfilm")')) {
     throw Error('Cannot identify the local services list');
   }
-  if (text.includes('/* xmfilm-about */')) return text;
+  if (text.includes('/* xmfilm-about */')) {
+    return text.replace(/(\/\* xmfilm-about \*\/[^\n]*?title:")XMfilm \d+\.\d+\.\d+(")/, '$1XMfilm 0.1.2$2');
+  }
   // The desktop's upstream account and updater do not describe this distribution.
   text = replaceOnce(text, 'e.jsx(oC,{}),e.jsxs(Et,{title:s("settings.appearance.group")',
     'e.jsxs(Et,{title:s("settings.appearance.group")');
   text = replaceOnce(text, 'qe?.update?.onState?e.jsx(BN,{}):e.jsx(zN,{})',
-    '/* xmfilm-about */e.jsx(Et,{title:s("settings.about.group"),children:e.jsx(dt,{title:"XMfilm 0.1.1"})})');
+    '/* xmfilm-about */e.jsx(Et,{title:s("settings.about.group"),children:e.jsx(dt,{title:"XMfilm 0.1.2"})})');
   return replaceOnce(text,
     '[{label:"settings.links.github",href:"https://github.com/openfilm/openfilm"},{label:"settings.links.site",href:"https://openfilm.dev"}]',
     '[{label:"settings.links.github",href:"https://github.com/springwinterwhy/XMfilm"}]');

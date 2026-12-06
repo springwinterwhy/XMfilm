@@ -11,7 +11,7 @@ using System.Text;
 using System.Reflection;
 [assembly: AssemblyTitle("XMfilm")]
 [assembly: AssemblyProduct("XMfilm")]
-[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyVersion("0.1.2.0")]
 class XMfilm : Form {
     static readonly string Root = AppDomain.CurrentDomain.BaseDirectory;
     static readonly string Home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"XMfilm");

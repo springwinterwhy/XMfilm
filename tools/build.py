@@ -48,7 +48,7 @@ def main():
     if a.wix:
         from msi import package
         subprocess.run([str(node),str(ROOT/"tools/verify-layout.mjs"),str(app)],check=True)
-        package(app,a.wix.resolve(),out/"XMfilm-0.1.1-windows-x64.msi")
+        package(app,a.wix.resolve(),out/"XMfilm-0.1.2-windows-x64.msi")
     print(app)
 
 if __name__=="__main__":main()

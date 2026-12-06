@@ -1,4 +1,4 @@
-XMfilm 0.1.1  |  Windows x64
+XMfilm 0.1.2  |  Windows x64
 小满剪辑工作台。剪辑与导出基于 OpenFilm 0.5.3，动效曲线参考 OpenCut Classic。
 
 双击 XMfilm.exe。打开工程时选择 film.html。新建工程时输入新文件夹的名称。体验示例会创建可自由修改的四秒练习工程。剪辑器在系统默认浏览器中打开，建议使用 Edge 或 Chrome。Windows 安装版附带 Node。首次打开剪辑器或导出会下载并校验渲染浏览器与 FFmpeg，之后可离线使用。完整便携包请整体解压后使用。
