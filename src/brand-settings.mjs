@@ -40,9 +40,18 @@ patch('base-Dh-gEMKa.js', text => {
   return text.replace(/(\b(?:languageHint|ours):")([^"]*)"/g,
     (_, key, label) => key + label.replaceAll('OpenFilm', 'XMfilm') + '"').replace(
       /(\breport:\{title:"[^"]*",hint:")([^"]*)"/g,
+      (_, key, label) => key + label.replaceAll('OpenFilm', 'XMfilm') + '"').replace(
+      /(\bown:\{title:"[^"]*",note:")([^"]*)"/g,
       (_, key, label) => key + label.replaceAll('OpenFilm', 'XMfilm') + '"');
 });
 patch('SettingsModal-wEi63kKI.js', text => {
+  const providerList = 'providers:s.state.providers.map(u=>u.id==="local"';
+  if (text.includes(providerList)) {
+    text = replaceOnce(text, providerList,
+      'providers:s.state.providers.filter(u=>u.id!=="openfilm").map(u=>u.id==="local"');
+  } else if (!text.includes('providers:s.state.providers.filter(u=>u.id!=="openfilm")')) {
+    throw Error('Cannot identify the local services list');
+  }
   if (text.includes('/* xmfilm-about */')) return text;
   // The desktop's upstream account and updater do not describe this distribution.
   text = replaceOnce(text, 'e.jsx(oC,{}),e.jsxs(Et,{title:s("settings.appearance.group")',

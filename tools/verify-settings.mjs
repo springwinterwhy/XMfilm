@@ -26,6 +26,7 @@ export async function verifySettings(app, address) {
     for (const name of ['开发者','服务']) {
       await dialog.getByRole('button',{name,exact:true}).click();
       await dialog.getByRole('heading',{name,exact:true}).first().waitFor();
+      if (name==='服务') await dialog.locator('[data-services-more]').waitFor();
       assert.doesNotMatch(await dialog.innerText(),/openfilm/i);
     }
   } finally {
